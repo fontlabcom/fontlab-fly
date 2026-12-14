@@ -9,10 +9,10 @@ Release: https://github.com/fontlabcom/fontlab-fly/releases/tag/v0.2.0
 Code commit: `024a72c7f5eb9855b8b9ecb8ce4b0d7817bd1add`. The annotated tag is unchanged; this document is
 completion evidence added after actual publication.
 
-| Asset | SHA256 |
-| --- | --- |
+| Asset                                                                                                                                       | SHA256                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | [fontlab_fly-0.2.0-py3-none-any.whl](https://github.com/fontlabcom/fontlab-fly/releases/download/v0.2.0/fontlab_fly-0.2.0-py3-none-any.whl) | `bd3ab73c7e20c19ee6ef7152309607969f03896aab8c18e41ebc0866c3a31d93` |
-| [fontlab_fly-0.2.0.tar.gz](https://github.com/fontlabcom/fontlab-fly/releases/download/v0.2.0/fontlab_fly-0.2.0.tar.gz) | `9610270372eb22db84c14cce92902a0aca68ded56448f33cf3ecb0dd5bf63a46` |
+| [fontlab_fly-0.2.0.tar.gz](https://github.com/fontlabcom/fontlab-fly/releases/download/v0.2.0/fontlab_fly-0.2.0.tar.gz)                     | `9610270372eb22db84c14cce92902a0aca68ded56448f33cf3ecb0dd5bf63a46` |
 
 Published checksum asset: https://github.com/fontlabcom/fontlab-fly/releases/download/v0.2.0/SHA256SUMS
 

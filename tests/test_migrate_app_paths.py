@@ -11,7 +11,7 @@ def test_rewrite_when_paths_overlap_then_preserve_boundaries_and_bindings():
     migration = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(migration)
     mapping = migration.load_mapping()
-    source = '''from fly.ap import scripting as api
+    source = """from fly.ap import scripting as api
 from fontlabapp import masters, draft_signals
 from fontlabapp.masters.inspect import model
 import fly.ap.glyph_catalog as catalog
@@ -24,8 +24,8 @@ fontlabapp.scripting_extra other.fontlabapp.scripting fly.ap.scripting_extra
 fontlabapp.masters.inspect.model.capture
 {"api_module": "glyph_tree", "unrelated": "glyph_tree"}
 assert row["api_module"] == "glyph_tree"
-'''
-    expected = '''import fly.ap.core.scripting as api
+"""
+    expected = """import fly.ap.core.scripting as api
 import fontlabapp.masters.inspect.model as masters
 import fontlabapp.core.signals.scope as draft_signals
 from fontlabapp.masters.inspect import model
@@ -39,10 +39,14 @@ fontlabapp.scripting_extra other.fontlabapp.scripting fly.ap.scripting_extra
 fontlabapp.masters.inspect.model.capture
 {"api_module": "glyphs.tree.model", "unrelated": "glyph_tree"}
 assert row["api_module"] == "glyphs.tree.model"
-'''
+"""
     rewritten = migration.rewrite(source, mapping)
-    assert rewritten == expected, "Change only complete module paths; retain imported local names"
-    assert migration.rewrite(rewritten, mapping) == rewritten, "Canonical paths must be stable"
+    assert rewritten == expected, (
+        "Change only complete module paths; retain imported local names"
+    )
+    assert migration.rewrite(rewritten, mapping) == rewritten, (
+        "Canonical paths must be stable"
+    )
 
 
 def test_migrate_when_archive_present_then_leave_it_untouched(tmp_path):
@@ -55,5 +59,6 @@ def test_migrate_when_archive_present_then_leave_it_untouched(tmp_path):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("import fly.ap.scripting\n")
     assert migration.migrate(tmp_path, migration.load_mapping()) == ["src/current.py"]
-    assert (tmp_path / "src/_reference/archived.py").read_text() == "import fly.ap.scripting\n"
-
+    assert (
+        tmp_path / "src/_reference/archived.py"
+    ).read_text() == "import fly.ap.scripting\n"

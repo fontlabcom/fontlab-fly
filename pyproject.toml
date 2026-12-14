@@ -10,7 +10,15 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-dependencies = ["fontlab-echopy>=0.1.0", "typerig>=0.1.0", "fontlab-fontlabapp>=1.2.0", "pythonqtside>=0.1.0", "fontlab-glyport>=1.2.0", "fontlab-fontport>=1.2.0", "fontlab-python-pens>=1.0.0"]
+dependencies = [
+  "fontlab-echopy>=0.1.0",
+  "typerig>=0.1.0",
+  "fontlab-fontlabapp>=1.2.0",
+  "pythonqtside>=0.1.0",
+  "fontlab-glyport>=1.2.0",
+  "fontlab-fontport>=1.2.0",
+  "fontlab-python-pens>=1.0.0",
+]
 [project.urls]
 Repository = "https://github.com/fontlabcom/fontlab-fly"
 [project.optional-dependencies]
@@ -22,7 +30,22 @@ fallback_version = "0.1.0"
 [tool.hatch.build.targets.wheel]
 packages = ["src/fly"]
 [tool.hatch.build.targets.sdist]
-only-include = ["install.vfpy", "src", "tests", "examples", "skills", "pyproject.toml", "README.md", "PLAN.md", "TODO.md", "LICENSE", "NOTICE", "CHANGELOG.md", "DEPENDENCIES.md", "test.sh"]
+only-include = [
+  "install.vfpy",
+  "src",
+  "tests",
+  "examples",
+  "skills",
+  "pyproject.toml",
+  "README.md",
+  "PLAN.md",
+  "TODO.md",
+  "LICENSE",
+  "NOTICE",
+  "CHANGELOG.md",
+  "DEPENDENCIES.md",
+  "test.sh",
+]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

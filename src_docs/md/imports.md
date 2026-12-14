@@ -8,18 +8,18 @@ Both `from fly import ...` and `import fly.<alias>` route to the original
 canonical module. Child imports use the same routing and preserve metadata,
 including native modules whose `__spec__` is `None`.
 
-| Alias | Canonical module | Responsibility |
-| --- | --- | --- |
-| `fl` | `echopy.fontlab` | FontLab bindings |
-| `fg` | `echopy.fontgate` | FontGate bindings |
-| `tr` | `typerig` | TypeRig library |
-| `pr` | `echopy.fontpr` | FontLab command bridge |
-| `qt` | `PythonQt` | Host Qt binding |
-| `ap` | `fontlabapp` | Shared script and UI helpers |
-| `qs` | `pythonqtside` | PySide-style access to host PythonQt |
-| `gp` | `fontlab_glyport` | Glyphs.app compatibility |
-| `fp` | `fontlab_fontport` | fontParts/UFO interoperability |
-| `pens` | `fontlab_pens` | Pen and PointPen protocols |
+| Alias  | Canonical module   | Responsibility                       |
+| ------ | ------------------ | ------------------------------------ |
+| `fl`   | `echopy.fontlab`   | FontLab bindings                     |
+| `fg`   | `echopy.fontgate`  | FontGate bindings                    |
+| `tr`   | `typerig`          | TypeRig library                      |
+| `pr`   | `echopy.fontpr`    | FontLab command bridge               |
+| `qt`   | `PythonQt`         | Host Qt binding                      |
+| `ap`   | `fontlabapp`       | Shared script and UI helpers         |
+| `qs`   | `pythonqtside`     | PySide-style access to host PythonQt |
+| `gp`   | `fontlab_glyport`  | Glyphs.app compatibility             |
+| `fp`   | `fontlab_fontport` | fontParts/UFO interoperability       |
+| `pens` | `fontlab_pens`     | Pen and PointPen protocols           |
 
 ## Identity and child imports
 

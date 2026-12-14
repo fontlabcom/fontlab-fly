@@ -13,4 +13,7 @@ def test_dependencies_when_read_then_layout_targets_require_1_2_0():
     for name in ("fontlab-echopy", "typerig", "pythonqtside"):
         assert f"{name}>=0.1.0" in dependencies, f"{name}'s floor must stay unchanged"
     assert "fontlab-python-pens>=1.0.0" in dependencies
-    assert config["tool"]["fontlab-install"].get("dependencies", dependencies) == dependencies
+    assert (
+        config["tool"]["fontlab-install"].get("dependencies", dependencies)
+        == dependencies
+    )

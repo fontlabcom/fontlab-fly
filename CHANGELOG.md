@@ -5,12 +5,17 @@ this_file: CHANGELOG.md
 ## Unreleased
 
 - The site uses fly-january 0.4.0 or later (remote theme assets).
+
 - The docs now accept fly-january 0.3.0 or later and lock reproducible builds to 0.3.0.
 
 - Site now uses the fly-january 0.2.1 theme (chrome: fontlab).
+
 - Pinned the PyPI publishing action. Owner setup for the `fontlab-fly` PyPI project: confirm its GitHub trusted publisher is `fontlabcom/fontlab-fly`, workflow `release.yml`, environment `pypi`.
+
 - Issue 271 installer integration and release checks passed at `84d1c76` (v1.3.9). Tests run `44414601076` and Release run `44414716294` succeeded. Both GitHub distributions matched their PyPI hashes, and the source archive contained the tagged installer byte for byte.
+
 - Verified Fly’s ten-alias source routing and all nine consumer migrations in v1.3.1 (`733566ef`). Fly’s runtime, examples, migration tool and skills match that revision at `37fd45d`.
+
 - All six provider and migration cases currently deselected in CI passed locally against the sibling checkouts in the 36-test suite at base `37fd45d`. Future reruns depend on provider or consumer changes.
 
 ## 2026-11-18 — Issue 271 source archive installer
@@ -20,7 +25,6 @@ The genuine archive regression verifies its exact root bytes and the complete
 allowed top-level payload. The new assertion failed before the input fix; all
 36 source tests, six focused packaging tests and wheel/sdist builds now pass.
 Released archive and native execution qualification remain separate.
-
 
 ## 2026-11-18 — Issue 271 installer source alignment
 
@@ -49,6 +53,7 @@ Consumer integration, released archives and native execution remain separate che
   its `[tool.fontlab-install]` table. The large legacy installer is gone.
 - AGENTS.md names a scratch folder instead of a private volume path.
 - README describes the stub install.
+
 ## 2026-11-14 — Functional work order documented
 
 - Added the owner's functional-progress-first guidance and repository-specific priorities, including cross-package compatibility and a later detailed testing pass. Existing mandatory hooks, holds and unfinished work remain in force.
@@ -174,7 +179,7 @@ Prepare append-only AGENTS guidance for separate task-owned graph HOME and stora
   folder; the link target is never written. A directory where a script file
   belongs is still refused.
 - Required packages are installed on every run. Packages that no package
-  index carries (the fontlab-* packages, pythonqtside) are installed from
+  index carries (the fontlab-\* packages, pythonqtside) are installed from
   checkouts beside this one through their own `install.vfpy`, once per run
   and safe against cycles. uv receives every other requirement, so version
   ranges, markers and extras are enforced. Without uv, sibling checkouts are
@@ -231,9 +236,9 @@ Prepared repository-specific organization, test and MVP/delivery guidance from c
 
 The v0.2.0/0.2.1/0.2.2 migration and17-case source history is already recorded; it is removed from live planning. Nine-alias native/artifact and adapted Feature workflow requirements remain open. Historical passing results retain their dated source and acceptance scope in the entries above and original history below. This documentation change creates no new runtime acceptance.
 
----
-this_file: CHANGELOG.md
----
+______________________________________________________________________
+
+## this_file: CHANGELOG.md
 
 # Verified changes
 
@@ -266,6 +271,7 @@ this_file: CHANGELOG.md
 ## 2026-11-03 — install.vfpy fixes from runs inside FontLab 9
 
 Verified by installing all nine packages inside FontLab 9 (Python 3.11.6, arm64).
+
 - Dependencies with console scripts (glyphsLib, fontTools) failed: uv writes them to
   `site-packages/../../../bin`, which resolves through the venv link to the FontLab
   folder. `bin`, `share` and `include` there now link back into `.venv`.
@@ -307,6 +313,7 @@ uv is used only to add missing dependencies. It never replaces folders it does n
 Added `build.sh` (uv build into dist/), `publish.sh` (`uv publish`; refuses a dirty
 tree or an untagged HEAD) and `install.vfpy` (editable install into FontLab's venv
 from inside FontLab). Version stays hatch-vcs from `vX.Y.Z` tags. Relaxed dev-only floors: `fontlab-glyport>=0.1.0`, `fontlab-fontport>=0.1.0`.
+
 ## 2026-11-03 — Issue 201 audit
 
 - No file removed and no code changed: every alias target still exists (`echopy.*`, `typerig`,
@@ -401,7 +408,6 @@ No open work in this repository. Its issue 101 migration scope is complete and r
 
 No open tasks. Workspace-level work is tracked in the parent TODO.md.
 
-
 ## 2026-11-07 — Exact frontend notices and English search assets
 
 Added exact upstream frontend notices and source-map provenance for the existing MaterialX 10.1.8 payload. Explicit English configuration and a small build hook reject language, corpus, reference, asset-set or hash drift before omitting the 35 unused language helpers. All nine retained core assets, original product legal files, guides, catalogue rows, media, runtime and dependency/build locks are preserved.
@@ -412,7 +418,6 @@ Private Pages configuration, grants, requests and publication remain owner-held;
 No product release or installation is claimed. Prior ordinary artifacts remain bound to their recorded revisions; a later Git revision changes genuine hatch-vcs metadata. Full current source archives include these documentation additions; no unchanged-sdist or whole-wheel identity is asserted. Native acceptance and owner installation remain separate.
 
 A separate inherited desktop search stacking defect was reproduced on the exact frozen baseline: the viewport overlay intercepted a visible Development heading for the ordinary query "aliases". Two wheel attempts could not move the non-scrolling panel. The existing local override now gives the already-positioned search panel z-index 2 above the overlay at 1. No external theme or another repository stylesheet changes. Fresh visible-heading desktop/mobile navigation and complete affected build/parity checks qualify this correction separately.
-
 
 ## 2026-11-07 — installed icon path-tuple inventory refinement
 

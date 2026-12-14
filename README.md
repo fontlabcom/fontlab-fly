@@ -8,18 +8,18 @@ Fly gives FontLab scripts ten short imports. Each alias returns the original
 module object. It adds no native API emulation or alternative alias targets.
 Importing `fly` alone loads none of the target packages.
 
-| Alias | Canonical module | Use |
-| --- | --- | --- |
-| `fl` | `echopy.fontlab` | FontLab bindings |
-| `fg` | `echopy.fontgate` | FontGate bindings |
-| `tr` | `typerig` | TypeRig library |
-| `pr` | `echopy.fontpr` | FontLab command bridge |
-| `qt` | `PythonQt` | Host Qt binding |
-| `ap` | `fontlabapp` | Shared script and UI helpers |
-| `qs` | `pythonqtside` | PySide-style access to host PythonQt |
-| `gp` | `fontlab_glyport` | Glyphs.app compatibility |
-| `fp` | `fontlab_fontport` | fontParts/UFO interoperability |
-| `pens` | `fontlab_pens` | Pen and PointPen protocols |
+| Alias  | Canonical module   | Use                                  |
+| ------ | ------------------ | ------------------------------------ |
+| `fl`   | `echopy.fontlab`   | FontLab bindings                     |
+| `fg`   | `echopy.fontgate`  | FontGate bindings                    |
+| `tr`   | `typerig`          | TypeRig library                      |
+| `pr`   | `echopy.fontpr`    | FontLab command bridge               |
+| `qt`   | `PythonQt`         | Host Qt binding                      |
+| `ap`   | `fontlabapp`       | Shared script and UI helpers         |
+| `qs`   | `pythonqtside`     | PySide-style access to host PythonQt |
+| `gp`   | `fontlab_glyport`  | Glyphs.app compatibility             |
+| `fp`   | `fontlab_fontport` | fontParts/UFO interoperability       |
+| `pens` | `fontlab_pens`     | Pen and PointPen protocols           |
 
 ## Install
 
@@ -112,27 +112,27 @@ subset or wrappers. Scripts use App through Fly.
 
 [skills/](skills/) provides agent instructions for the FontLab ecosystem:
 
-| Skill | Covers |
-| --- | --- |
-| [fontlab-setup](skills/fontlab-setup/SKILL.md) | Installing every package and script collection with `install.vfpy`, in dependency order; listing, uninstalling, troubleshooting |
-| [fontlab-remote](skills/fontlab-remote/SKILL.md) | Controlling a running FontLab from outside with Remopy: MCP setup, `run`/`eval`/`@fl.python`, tools, limits and safety |
-| [fontlab-scripting](skills/fontlab-scripting/SKILL.md) | Writing scripts with the Fly aliases, where code belongs, one-step Undo, testing |
+| Skill                                                  | Covers                                                                                                                          |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| [fontlab-setup](skills/fontlab-setup/SKILL.md)         | Installing every package and script collection with `install.vfpy`, in dependency order; listing, uninstalling, troubleshooting |
+| [fontlab-remote](skills/fontlab-remote/SKILL.md)       | Controlling a running FontLab from outside with Remopy: MCP setup, `run`/`eval`/`@fl.python`, tools, limits and safety          |
+| [fontlab-scripting](skills/fontlab-scripting/SKILL.md) | Writing scripts with the Fly aliases, where code belongs, one-step Undo, testing                                                |
 
 Link the skill folders into the skills directory used by your agent.
 
 ## Module and file map
 
-| Path | Role |
-| --- | --- |
-| [src/fly/__init__.py](src/fly/__init__.py) | Alias map, lazy attributes, import finder and metadata-preserving loader |
-| [examples/native_smoke.py](examples/native_smoke.py) | Ten-alias identity smoke for a fresh FontLab import session |
-| [tests/test_aliases.py](tests/test_aliases.py) | Lazy loading, identity, metadata, reload, child imports and errors |
-| [tests/test_packaging.py](tests/test_packaging.py) | Builds a wheel; checks byte-exact LICENSE/NOTICE and licence metadata |
-| [test.sh](test.sh) | Runs pytest through `uv run --no-sync` |
-| [pyproject.toml](pyproject.toml) | Runtime requirements, pytest paths, Hatch build and Git-tag versioning |
-| [DEPENDENCIES.md](DEPENDENCIES.md) | Dependency roles |
-| [PLAN.md](PLAN.md), [TODO.md](TODO.md) | Current goals and open acceptance tasks |
-| [CHANGELOG.md](CHANGELOG.md), [WORK.md](WORK.md), [RELEASE.md](RELEASE.md) | Changes, test evidence and historical release evidence |
+| Path                                                                       | Role                                                                     |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [src/fly/__init__.py](src/fly/__init__.py)                                 | Alias map, lazy attributes, import finder and metadata-preserving loader |
+| [examples/native_smoke.py](examples/native_smoke.py)                       | Ten-alias identity smoke for a fresh FontLab import session              |
+| [tests/test_aliases.py](tests/test_aliases.py)                             | Lazy loading, identity, metadata, reload, child imports and errors       |
+| [tests/test_packaging.py](tests/test_packaging.py)                         | Builds a wheel; checks byte-exact LICENSE/NOTICE and licence metadata    |
+| [test.sh](test.sh)                                                         | Runs pytest through `uv run --no-sync`                                   |
+| [pyproject.toml](pyproject.toml)                                           | Runtime requirements, pytest paths, Hatch build and Git-tag versioning   |
+| [DEPENDENCIES.md](DEPENDENCIES.md)                                         | Dependency roles                                                         |
+| [PLAN.md](PLAN.md), [TODO.md](TODO.md)                                     | Current goals and open acceptance tasks                                  |
+| [CHANGELOG.md](CHANGELOG.md), [WORK.md](WORK.md), [RELEASE.md](RELEASE.md) | Changes, test evidence and historical release evidence                   |
 
 ## Documentation website
 

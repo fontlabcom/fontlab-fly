@@ -2,6 +2,7 @@
 name: fontlab-remote
 description: Control a running FontLab 9 from outside with fontlab-remopy (Python API and CLI over FontLab's authenticated MCP bridge) - launch FontLab, enable MCP, list fonts, run Python inside FontLab and read results, call FontLab's MCP tools, execute .vfpy/.flpy scripts. Use when an agent must inspect or change fonts in FontLab, run or test a FontLab script, or verify an installation from a terminal, notebook or another app such as Glyphs.
 ---
+
 <!-- this_file: skills/fontlab-remote/SKILL.md -->
 
 # Control FontLab remotely with Remopy

@@ -2,6 +2,7 @@
 name: fontlab-scripting
 description: Write Python scripts and small tools for FontLab 9 using the Fly aliases (fl, fg, tr, pr, qt, ap, qs, gp, fp, pens) over Echopy, TypeRig, Fontlabapp, Pythonqtside, Glyport, Fontport and Pens - where each kind of code belongs, how scripts reach the Scripts menu, and how to test them. Use when asked to write, port or fix a FontLab script, port a Glyphs or fontParts/RoboFont script to FontLab, or build a FontLab panel or dialog.
 ---
+
 <!-- this_file: skills/fontlab-scripting/SKILL.md -->
 
 # Write FontLab scripts with Fly
@@ -16,18 +17,18 @@ modules.
 from fly import fl, fg, tr, pr, qt, ap, qs, gp, fp, pens
 ```
 
-| Alias | Module | Use for |
-| --- | --- | --- |
-| `fl` | `echopy.fontlab` | FontLab application, font, glyph and layer objects |
-| `fg` | `echopy.fontgate` | FontGate font data |
-| `pr` | `echopy.fontpr` | FontLab's command bridge (the same calls MCP exposes) |
-| `tr` | `typerig` | TypeRig high-level glyph and font editing |
-| `qt` | `PythonQt` | Host Qt (`qt.QtGui` for widgets) |
-| `qs` | `pythonqtside` | PySide-style names on top of PythonQt |
-| `ap` | `fontlabapp` | Shared script and UI helpers: dialogs, panels, history |
-| `gp` | `fontlab_glyport` | Run or port Glyphs.app scripts and plugins |
-| `fp` | `fontlab_fontport` | fontParts and UFO interoperability |
-| `pens` | `fontlab_pens` | Pen and PointPen protocols, recording and transforms |
+| Alias  | Module             | Use for                                                |
+| ------ | ------------------ | ------------------------------------------------------ |
+| `fl`   | `echopy.fontlab`   | FontLab application, font, glyph and layer objects     |
+| `fg`   | `echopy.fontgate`  | FontGate font data                                     |
+| `pr`   | `echopy.fontpr`    | FontLab's command bridge (the same calls MCP exposes)  |
+| `tr`   | `typerig`          | TypeRig high-level glyph and font editing              |
+| `qt`   | `PythonQt`         | Host Qt (`qt.QtGui` for widgets)                       |
+| `qs`   | `pythonqtside`     | PySide-style names on top of PythonQt                  |
+| `ap`   | `fontlabapp`       | Shared script and UI helpers: dialogs, panels, history |
+| `gp`   | `fontlab_glyport`  | Run or port Glyphs.app scripts and plugins             |
+| `fp`   | `fontlab_fontport` | fontParts and UFO interoperability                     |
+| `pens` | `fontlab_pens`     | Pen and PointPen protocols, recording and transforms   |
 
 Each alias exposes the complete original module, and nothing loads until it is used.
 For submodules, use dotted imports: `import fly.ap.core.history.glyphs as history`,
@@ -73,8 +74,7 @@ needs under `dependencies`.
 
 ## Editing fonts safely
 
-- Make each script edit one Undo step: `fly.ap.core.history.glyphs.commit(title, layers,
-  glyphs, mutate, operation=...)` runs `mutate` as a single FontLab Undo step and
+- Make each script edit one Undo step: `fly.ap.core.history.glyphs.commit(title, layers, glyphs, mutate, operation=...)` runs `mutate` as a single FontLab Undo step and
   refuses unsafe states before writing anything. Read its docstring first.
 - Work on the current font or selection only. Never save, close or
   overwrite user files unless asked.
@@ -84,7 +84,8 @@ needs under `dependencies`.
 
 1. Test logic that does not need FontLab with pytest outside FontLab, using
    each repository's own test recipe (README or AGENTS.md).
-2. Check behaviour inside FontLab with Remopy (skill `fontlab-remote`). For example:
+
+1. Check behaviour inside FontLab with Remopy (skill `fontlab-remote`). For example:
 
    ```python
    from fontlab_remopy import FontLab
@@ -95,4 +96,5 @@ needs under `dependencies`.
 
    FontLab allows 5 seconds per execution. Keep checks short and use a test font
    you created.
-3. Finally, run the script from the Scripts menu once to see its UI.
+
+1. Finally, run the script from the Scripts menu once to see its UI.

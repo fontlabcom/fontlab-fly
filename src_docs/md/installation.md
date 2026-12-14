@@ -17,14 +17,14 @@ virtual environment is a separate runtime.
 
 Current metadata declares these minimums:
 
-| Distribution | Minimum |
-| --- | --- |
-| `fontlab-echopy` | `0.1.0` |
-| `typerig` | `0.1.0` |
-| `fontlab-fontlabapp` | `1.2.0` |
-| `pythonqtside` | `0.1.0` |
-| `fontlab-glyport` | `1.2.0` |
-| `fontlab-fontport` | `1.2.0` |
+| Distribution          | Minimum |
+| --------------------- | ------- |
+| `fontlab-echopy`      | `0.1.0` |
+| `typerig`             | `0.1.0` |
+| `fontlab-fontlabapp`  | `1.2.0` |
+| `pythonqtside`        | `0.1.0` |
+| `fontlab-glyport`     | `1.2.0` |
+| `fontlab-fontport`    | `1.2.0` |
 | `fontlab-python-pens` | `1.0.0` |
 
 Install `fontlab-python-pens` before Fly.
