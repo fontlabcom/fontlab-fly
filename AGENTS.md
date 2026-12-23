@@ -24,10 +24,9 @@ ProperDocs uses the `fly-january-remote` theme with the `fly` plugin,
 In the hash-locked Python 3.13 docs environment, run `sh src_docs/build.sh`
 and `python -m unittest discover -s tests_docs -v`. Every main push builds;
 the generated commit gets a separate read-only full rebuild and exact parity check.
-The owner's later instruction holds private Pages configuration and publication.
-The workflow grants no Pages permission and makes no Pages request. Keep the tested
-`src_docs/request-pages.sh` dormant: do not invoke or wire it into private delivery
-until the owner lifts that hold. Mocked helper tests remain required. Keep source
+The site is published at https://code.fontlab.com/fontlab-fly/.
+The documentation workflow grants no Pages permission and makes no Pages request.
+Mocked tests for `src_docs/request-pages.sh` remain required. Keep source
 qualification, actual publication and native proof distinct.
 
 ## Current scope — 2026-11-05
@@ -79,7 +78,7 @@ Fly provides ten lazy aliases to the exact canonical FontLab scripting modules.
   it is not a declared project dependency. The packaging test invokes uv to
   build a wheel and needs Hatchling and hatch-vcs available to the build.
   The artifact tests also build an sdist and install the wheel in a temporary environment.
-- Offline tests use stand-ins and optionally check four private provider
+- Offline tests use stand-ins and optionally check four public provider
   checkouts. Package CI uses Python 3.13 and pytest 8.4.2 and deselects those
   four cases. Offline results do not establish native behavior. For native
   acceptance, use the shared native runner, owned

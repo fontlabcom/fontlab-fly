@@ -8,7 +8,8 @@ this_file: CHANGELOG.md
 
 - Removed the one-time App path migration, documented F1 help and confirmed that Fly and App ship identical installer source.
 
-- Removed the two obsolete migration test cases and their CI deselections. Kept the four private provider cases documented and deselected in CI.
+- The installer now updates Instamix to 1.0.21 or later, which never deletes the user's own links or folders.
+- Removed the two obsolete migration test cases and their CI deselections. Kept the four public provider cases documented and deselected in CI.
 - Corrected the site description to count ten aliases. Rebuilt the generated site after v1.3.10.
 - Added `coverage.json` to the ignore list.
 

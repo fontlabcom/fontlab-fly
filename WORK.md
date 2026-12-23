@@ -7,10 +7,12 @@ this_file: WORK.md
 Prepared the release notes and checked the install, test, build and release
 instructions against this checkout. Only Markdown changed. Ran three existing
 workflow and dependency checks and checked local links and changelog history.
+The release wording correction passed four focused tests, Ruff and
+`git diff --check`.
 
-Next, review the strict site build in a browser with the fixed light palette.
-[TODO.md](TODO.md) retains the native alias and installer checks, Windows
-verification, private-provider CI work and publication hold.
+Next, review the published site in a browser with the fixed light palette.
+[TODO.md](TODO.md) tracks native alias and installer checks, Windows
+verification, provider CI work and release verification.
 
 ## Recorded branch checks at `54ba5db`
 
@@ -30,4 +32,4 @@ byte for byte.
 
 The release workflow uses the `pypi` environment and GitHub OIDC. The pinned
 publisher passed actionlint. All 36 package tests and 38 documentation tests
-passed locally. Owner actions and native checks are listed in [TODO.md](TODO.md).
+passed locally.

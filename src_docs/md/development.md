@@ -22,6 +22,7 @@ The suite builds the wheel and source archive, verifies the licence and NOTICE,
 and tests alias routing from the installed wheel with stand-ins. Four tests
 check imports from sibling App, Glyport, Fontport and Pens checkouts. Each skips
 if its checkout is missing. Package CI deselects those four tests.
+The pre-push gate runs the Fly tests and lint.
 
 Current native acceptance must check all ten aliases, both import forms,
 canonical metadata and child imports against the final artifacts. Active-font
@@ -61,19 +62,12 @@ qualifies generated bot commits, whose token push does not recursively trigger
 another workflow. Unchanged output keeps the original commit and still gets the
 full verification. A passing build qualifies source and output, not deployment.
 
-## Publication hold
+## Publication
 
-Private-repository Pages publication is held by the owner: the current account
-plan does not support this private site, and no public site has been deployed.
-The workflow has no Pages write permission or automatic Pages request. Main-branch
-source work and generated-docs commits continue under that hold.
+GitHub Pages serves the [Fly guide](https://code.fontlab.com/fontlab-fly/).
+The documentation workflow has no Pages write permission and makes no Pages request.
 
-`src_docs/request-pages.sh` remains test-covered and dormant for qualified public
-reuse or future explicitly authorized publication. Do not invoke it or wire it
-into private delivery while the hold applies. Its local mocked tests remain part
-of the suite; they do not contact GitHub or establish a real deployment.
-
-Any later authorized publication needs actual branch-source `main:/docs` settings,
-a qualified deployment SHA and live verification. The helper's Pages API builds
-the latest default branch and cannot atomically target an arbitrary SHA; existing
-head checks expose concurrent changes but cannot revoke a queued build.
+The suite includes mocked tests for `src_docs/request-pages.sh`.
+The helper requests a build of the latest default-branch commit. That commit
+can change between the source check and the request. Verify the deployed commit
+and check the published site in a browser.

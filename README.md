@@ -26,8 +26,8 @@ Importing `fly` alone loads none of the target packages.
 In FontLab 9.1 or later, open `install.vfpy` from a checkout
 (double-click it or drop it onto FontLab), then restart FontLab. The installer uses
 [FontLab Instamix](https://github.com/fontlabcom/fontlab-python-instamix).
-The installer requires Instamix 1.0.13 or later with the required installation
-APIs. If it needs to install Instamix, it checks `dist/` in the Fly checkout
+The installer requires Instamix 1.0.21 or later.
+If it needs to install or update Instamix, it checks `dist/` in the Fly checkout
 and in a sibling `fontlab-python-instamix` checkout for compatible wheels.
 With no local wheels, it downloads one from PyPI. Instamix installs Fly into
 FontLab's `site-packages` and records it under `com.fontlab.fly`.
@@ -138,8 +138,8 @@ Link the skill folders into the skills directory used by your agent.
 
 ## Documentation website
 
-[Fly guide sources](src_docs/md/index.md) build locally; Pages is not deployed.
-Private Pages publication is held by the owner on the current account plan.
+The [Fly guide](https://code.fontlab.com/fontlab-fly/) is published on GitHub Pages.
+The [guide sources](src_docs/md/index.md) also build locally.
 The site uses the `fly-january-remote` theme with the FontLab menu and footer
 and a fixed light palette. Install the hash-locked `src_docs/requirements.txt`
 in a Python 3.13 docs environment. The lock pins fly-january 0.4.0.
@@ -147,6 +147,8 @@ in a Python 3.13 docs environment. The lock pins fly-january 0.4.0.
 mode. The [development guide](src_docs/md/development.md) covers local checks and CI.
 
 ## Test and lint
+
+The pre-push gate runs the Fly tests and Ruff.
 
 Run from this repository root on macOS arm64. Install uv first. The selected
 Python must be installed or available for uv to download. Pytest 8 or later and
@@ -218,7 +220,7 @@ Current native acceptance is tracked in [TODO.md](TODO.md).
 
 `./publish.sh` runs `./release.sh`, which can commit pending changes before
 pushing the branch and release tag and building locally. It then dispatches
-`release.yml` through the GitHub CLI.
+`.github/workflows/release.yml` through the GitHub CLI.
 GitHub Actions builds from the tag, attaches the wheel and source archive to the
 GitHub release, and uploads them to PyPI through Trusted Publishing (OIDC) in the
 `pypi` environment.

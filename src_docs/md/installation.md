@@ -12,8 +12,8 @@ does not assume that current compatible provider releases are on PyPI.
 ## For a FontLab script
 
 Open `install.vfpy` from the Fly checkout in FontLab, then restart FontLab.
-The installer uses Instamix 1.0.13 or later with the required installation APIs.
-If it needs to install Instamix, it checks for local wheels before using PyPI.
+The installer requires Instamix 1.0.21 or later.
+If it needs to install or update Instamix, it checks for local wheels before using PyPI.
 Install Fly and its providers in the same FontLab runtime. FontLab supplies
 PythonQt. Editable installations in FontLab are owner-managed.
 

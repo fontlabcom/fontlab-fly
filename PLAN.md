@@ -8,7 +8,7 @@ this_file: PLAN.md
 
 Keep Fly's ten aliases lazy. Each must return the canonical provider object with its metadata and explicit child imports intact. App owns shared UI and Feature helpers, Fontport owns fontParts/UFO support, and Glyport owns Glyphs.app compatibility. Address consumer setup failures with the affected provider, preserving dependency direction.
 
-When a provider or consuming Script changes, compare the affected examples with the App and Pens imports and rerun the relevant sibling tests locally. Enable the four provider tests listed in TODO when CI can check out their repositories.
+When a provider or consuming Script changes, compare the affected examples with the App and Pens imports and rerun the relevant sibling tests locally. Have CI check out the four public provider repositories and enable the tests listed in TODO.
 
 ## FontLab acceptance
 
@@ -17,11 +17,10 @@ When a provider or consuming Script changes, compare the affected examples with 
 - For Issue 271, confirm independent installer cohort review and run the released installer in FontLab on macOS and Windows once the native queue admits each run.
 - Verify the adapted Feature scripts on a test font using `fly.ap.fontui.feature_blocks` and explicit App child imports. Keep Apply, Undo, Redo, save and reopen results with the consuming repositories.
 
-## Release, cleanup and holds
+## Release and cleanup
 
-- The PyPI project owner confirms the Trusted Publisher for `fontlabcom/fontlab-fly`, workflow `release.yml`, environment `pypi`.
-- Check the documentation in a browser with the fixed light palette and remote theme assets.
-- Private Pages configuration, deployment and live `main:/docs` acceptance await the owner's release of the publication hold.
+- Verify v1.3.11 CI, the GitHub release assets and matching PyPI distributions. PyPI uses GitHub Trusted Publishing through `.github/workflows/release.yml` in the `pypi` environment.
+- Check the [published documentation](https://code.fontlab.com/fontlab-fly/) in a browser with the fixed light palette and remote theme assets.
 - After qualified main integration, inventory obsolete branches and files. Check current worktree attachments and retain recoverable unique work before removal.
 - Issue 123 and its acceptance backlog remain paused until the owner resumes them.
 

@@ -8,9 +8,7 @@ Fly gives scripts ten short names for the canonical FontLab scripting modules.
 Each alias returns the original module object. Importing `fly` alone loads none
 of its providers.
 
-Documentation sources and local builds are available. Private-repository Pages
-publication is held by the owner on the current account plan; no public site is
-deployed.
+The [Fly guide](https://code.fontlab.com/fontlab-fly/) is published on GitHub Pages.
 
 ```python
 from fly import fl, ap
