@@ -2,7 +2,17 @@
 this_file: WORK.md
 ---
 
-# 2026-12-23 — Fly cleanup
+# 2026-12-23 — 1.3.11 documentation
+
+Prepared the release notes and checked the install, test, build and release
+instructions against this checkout. Only Markdown changed. Ran three existing
+workflow and dependency checks and checked local links and changelog history.
+
+Next, review the strict site build in a browser with the fixed light palette.
+[TODO.md](TODO.md) retains the native alias and installer checks, Windows
+verification, private-provider CI work and publication hold.
+
+## Recorded branch checks at `54ba5db`
 
 The documented Python 3.11 arm64 command passed 36 tests before cleanup
 and 34 after removing the two migration tests. The local CI selection passed

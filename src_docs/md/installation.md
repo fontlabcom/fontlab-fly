@@ -11,10 +11,11 @@ does not assume that current compatible provider releases are on PyPI.
 
 ## For a FontLab script
 
-Install Fly and the required canonical providers into the same FontLab runtime
-using the maintainer's supported installation procedure. FontLab supplies
-PythonQt. Editable installations in FontLab are owner-managed; a standalone
-virtual environment is a separate runtime.
+Open `install.vfpy` from the Fly checkout in FontLab, then restart FontLab.
+The installer uses Instamix 1.0.13 or later with the required installation APIs.
+If it needs to install Instamix, it checks for local wheels before using PyPI.
+Install Fly and its providers in the same FontLab runtime. FontLab supplies
+PythonQt. Editable installations in FontLab are owner-managed.
 
 Current metadata declares these minimums:
 
@@ -42,7 +43,7 @@ for Fly's host-free tests, without resolving or installing its providers:
 
 ```sh
 uv venv --python cpython-3.11-macos-aarch64-none .venv
-uv pip install --python .venv/bin/python pytest
+uv pip install --python .venv/bin/python 'pytest>=8'
 uv pip install --python .venv/bin/python --no-deps -e .
 ./test.sh -q -p no:cacheprovider
 ```

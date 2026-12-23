@@ -4,11 +4,11 @@ this_file: DEPENDENCIES.md
 
 # Dependencies
 
-- hatchling/hatch-vcs: distribution builds and Git-tag versions.
+- `hatchling>=1.27` and `hatch-vcs>=0.4` build distributions and derive versions from Git tags.
 
-- pytest: focused identity/error regressions.
+- `pytest>=8` runs package tests. Package CI pins 8.4.2.
 
-- fontlab-echopy, typerig, pythonqtside: alias targets (floors unchanged).
+- `fontlab-echopy>=0.1.0`, `typerig>=0.1.0` and `pythonqtside>=0.1.0` supply alias targets.
 
 - fontlab-fontlabapp>=1.2.0: canonical App domain paths for `fly.ap`.
 
@@ -22,8 +22,8 @@ this_file: DEPENDENCIES.md
 
 - Standard importlib: lazy alias routing preserving canonical module identity.
 
-- The Python 3.13 docs environment uses fly-january 0.4.0 or later (remote theme assets), ProperDocs 1.6.7,
+- The Python 3.13 docs environment locks fly-january 0.4.0 (remote theme assets), ProperDocs 1.6.7,
   MkDocs 1.6.1, MaterialX 10.1.8 and PyMdown 11.0.1. `src_docs/requirements.txt`
   pins the docs dependencies and their hashes.
 
-- CI setup uses pinned checkout and setup-uv actions with uv 0.13.7.
+- Package CI uses pinned checkout and setup-uv actions with uv 0.13.7.

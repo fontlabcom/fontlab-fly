@@ -2,9 +2,17 @@
 this_file: CHANGELOG.md
 ---
 
-## Unreleased
+## 1.3.11 — 2026-12-23
+
+### Changes
 
 - Removed the one-time App path migration, documented F1 help and confirmed that Fly and App ship identical installer source.
+
+- Removed the two obsolete migration test cases and their CI deselections. Kept the four private provider cases documented and deselected in CI.
+- Corrected the site description to count ten aliases. Rebuilt the generated site after v1.3.10.
+- Added `coverage.json` to the ignore list.
+
+## Through 1.3.10
 
 - The site uses fly-january 0.4.0 or later (remote theme assets).
 

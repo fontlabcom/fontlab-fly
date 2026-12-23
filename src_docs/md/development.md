@@ -17,11 +17,11 @@ run from the checkout:
 ./test.sh -q -p no:cacheprovider
 ```
 
-The script uses `uv run --no-sync`: pytest must already be installed. The
-packaging test builds an actual wheel and verifies the exact Apache licence,
-NOTICE and licensing metadata. Most alias tests use stand-ins. Four check imports
-from App, Glyport, Fontport and Pens. Each skips if its sibling checkout
-is missing.
+The script uses `uv run --no-sync` and needs pytest 8 or later already installed.
+The suite builds the wheel and source archive, verifies the licence and NOTICE,
+and tests alias routing from the installed wheel with stand-ins. Four tests
+check imports from sibling App, Glyport, Fontport and Pens checkouts. Each skips
+if its checkout is missing. Package CI deselects those four tests.
 
 Current native acceptance must check all ten aliases, both import forms,
 canonical metadata and child imports against the final artifacts. Active-font
@@ -41,7 +41,8 @@ python -m unittest discover -s tests_docs -v
 ```
 
 ProperDocs reads `src_docs/mkdocs.yml` and the Markdown in `src_docs/md`, then
-rebuilds `docs/` in strict mode. The theme, fly-january 0.4.0 or later (remote theme assets), supplies the FontLab
+rebuilds `docs/` in strict mode. The lock pins fly-january 0.4.0. Its
+`fly-january-remote` theme uses a fixed light palette and supplies the FontLab
 menu and footer. The menu labels this guide `Fly`. Search uses MaterialX's local index.
 `src_docs/build.sh` defaults `SOURCE_DATE_EPOCH` to the checkout's commit timestamp.
 CI captures the source commit's timestamp once and passes it to both builds;

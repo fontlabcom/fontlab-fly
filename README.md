@@ -26,19 +26,20 @@ Importing `fly` alone loads none of the target packages.
 In FontLab 9.1 or later, open `install.vfpy` from a checkout
 (double-click it or drop it onto FontLab), then restart FontLab. The installer uses
 [FontLab Instamix](https://github.com/fontlabcom/fontlab-python-instamix).
-If Instamix is missing or outdated, the installer looks for a local wheel
-or source checkout before trying PyPI. Instamix
-installs the package into FontLab's own `site-packages` and records the install
-under the extension id `com.fontlab.fly`.
+The installer requires Instamix 1.0.13 or later with the required installation
+APIs. If it needs to install Instamix, it checks `dist/` in the Fly checkout
+and in a sibling `fontlab-python-instamix` checkout for compatible wheels.
+With no local wheels, it downloads one from PyPI. Instamix installs Fly into
+FontLab's `site-packages` and records it under `com.fontlab.fly`.
 
 Requires Python 3.11 or later. FontLab host work targets Python 3.11 arm64.
 FontLab supplies PythonQt. A separate Python environment cannot supply the
 native FontLab runtime by installing Fly.
 
 For standalone development, use the external environment recipe under
-[Test and lint](#test-and-lint). It installs Fly without its target dependencies,
-which is sufficient for Fly's offline tests. For real use, install the target
-distributions from their checkouts or artifacts into the same runtime.
+[Test and lint](#test-and-lint). The tests can run from source or from an
+editable install without Fly's target dependencies. To use the aliases, install
+the target distributions from their checkouts or artifacts into the same runtime.
 Declared minimums:
 
 - `fontlab-echopy>=0.1.0`, `typerig>=0.1.0`;
@@ -128,6 +129,7 @@ Link the skill folders into the skills directory used by your agent.
 | [examples/native_smoke.py](examples/native_smoke.py)                       | Ten-alias identity smoke for a fresh FontLab import session              |
 | [tests/test_aliases.py](tests/test_aliases.py)                             | Lazy loading, identity, metadata, reload, child imports and errors       |
 | [tests/test_packaging.py](tests/test_packaging.py)                         | Builds a wheel; checks byte-exact LICENSE/NOTICE and licence metadata    |
+| [tests/test_artifacts.py](tests/test_artifacts.py)                         | Checks the built wheel and sdist and tests the installed wheel with stand-ins |
 | [test.sh](test.sh)                                                         | Runs pytest through `uv run --no-sync`                                   |
 | [pyproject.toml](pyproject.toml)                                           | Runtime requirements, pytest paths, Hatch build and Git-tag versioning   |
 | [DEPENDENCIES.md](DEPENDENCIES.md)                                         | Dependency roles                                                         |
@@ -138,17 +140,18 @@ Link the skill folders into the skills directory used by your agent.
 
 [Fly guide sources](src_docs/md/index.md) build locally; Pages is not deployed.
 Private Pages publication is held by the owner on the current account plan.
-The site uses fly-january 0.4.0 or later (remote theme assets) with the FontLab menu and footer. Install the
-hash-locked `src_docs/requirements.txt` in a Python 3.13 docs environment.
+The site uses the `fly-january-remote` theme with the FontLab menu and footer
+and a fixed light palette. Install the hash-locked `src_docs/requirements.txt`
+in a Python 3.13 docs environment. The lock pins fly-january 0.4.0.
 `sh src_docs/build.sh` reads `src_docs/mkdocs.yml` and rebuilds `docs/` in strict
 mode. The [development guide](src_docs/md/development.md) covers local checks and CI.
 
 ## Test and lint
 
 Run from this repository root on macOS arm64. Install uv first. The selected
-Python must be installed or available for uv to download. Pytest and the wheel
-build dependencies (Hatchling and hatch-vcs) must be available from the package
-index or cache. Set `FONTLAB_SCRATCH` to a writable external-drive folder first.
+Python must be installed or available for uv to download. Pytest 8 or later and
+the build dependencies (`hatchling>=1.27` and `hatch-vcs>=0.4`) must be available
+from the package index or cache. Set `FONTLAB_SCRATCH` to a writable external-drive folder first.
 
 ```sh
 : "${FONTLAB_SCRATCH:?Set FONTLAB_SCRATCH to a writable external-drive folder}"
@@ -157,7 +160,7 @@ mkdir -p "$TMPDIR" "$UV_CACHE_DIR" || exit 1
 export PYTHONPATH="$PWD/src"
 export PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 export GIT_OPTIONAL_LOCKS=0
-uv run --python cpython-3.11-macos-aarch64-none --no-project --with pytest \
+uv run --python cpython-3.11-macos-aarch64-none --no-project --with 'pytest>=8' \
   python -m pytest -q -p no:cacheprovider
 ```
 
@@ -171,7 +174,7 @@ For a reusable standalone environment, use the same exports and prepare it first
 
 ```sh
 uv venv --python cpython-3.11-macos-aarch64-none "$TMPDIR/fontlab-fly-venv"
-uv pip install --python "$TMPDIR/fontlab-fly-venv/bin/python" pytest
+uv pip install --python "$TMPDIR/fontlab-fly-venv/bin/python" 'pytest>=8'
 uv pip install --python "$TMPDIR/fontlab-fly-venv/bin/python" --no-deps -e .
 UV_PROJECT_ENVIRONMENT="$TMPDIR/fontlab-fly-venv" ./test.sh -q -p no:cacheprovider
 ```
@@ -197,10 +200,10 @@ uv build --out-dir "$TMPDIR/fontlab-fly-dist"
 Builds use Hatchling and hatch-vcs; versioning uses Git tags. Building artifacts
 alone does not prove that they work in FontLab.
 
-The suite includes a real wheel build and tests target routing
-with stand-in modules. The separate `tests_docs/` suite checks publishing and generated pages.
-On 2026-10-22, the offline suite passed on Python 3.11.17 arm64 (exit 0, 17 passed);
-Ruff passed (exit 0). These checks do not prove native FontLab behavior.
+The suite builds a wheel and sdist and checks alias routing from the installed
+wheel with stand-in providers. The separate `tests_docs/` suite checks generated
+pages and mocks Pages publication requests. See [WORK.md](WORK.md) for recorded
+test results.
 
 Run `examples/native_smoke.py` inside FontLab with all targets available and a
 fresh App import state. It also checks that importing `ap` has not created
@@ -213,9 +216,12 @@ Current native acceptance is tracked in [TODO.md](TODO.md).
 
 ## Releases and licence
 
-`./publish.sh` builds the tagged release locally and dispatches `release.yml`.
-GitHub Actions builds the tag and publishes the wheel and source archive to
-PyPI through Trusted Publishing (OIDC) in the `pypi` environment.
+`./publish.sh` runs `./release.sh`, which can commit pending changes before
+pushing the branch and release tag and building locally. It then dispatches
+`release.yml` through the GitHub CLI.
+GitHub Actions builds from the tag, attaches the wheel and source archive to the
+GitHub release, and uploads them to PyPI through Trusted Publishing (OIDC) in the
+`pypi` environment.
 
 v0.2.0 shipped the original seven aliases. v0.2.1 added `gp` and `fp`.
 v0.2.2 set their dependency minimums and included NOTICE in wheel licence files.

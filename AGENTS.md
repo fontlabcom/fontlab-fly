@@ -18,8 +18,9 @@ Choose the next substantial useful feature or shared fix and carry its affected 
 
 The workspace's D40 authorizes the scoped documentation site. Source is in
 `src_docs/md`, configuration in `src_docs/mkdocs.yml`, output in `docs`.
-ProperDocs uses fly-january 0.4.0 or later (remote theme assets) with the `fly` plugin, `fontlab` chrome and
-the site label `Fly`. Keep the page palette in fixed light mode.
+ProperDocs uses the `fly-january-remote` theme with the `fly` plugin,
+`fontlab` chrome and the site label `Fly`. The requirement is fly-january
+0.4.0 or later, and the lock pins 0.4.0. Keep the page palette in fixed light mode.
 In the hash-locked Python 3.13 docs environment, run `sh src_docs/build.sh`
 and `python -m unittest discover -s tests_docs -v`. Every main push builds;
 the generated commit gets a separate read-only full rebuild and exact parity check.
@@ -41,7 +42,9 @@ Qualify the final genuine wheel/sdist and ordinary installed cohort; keep instal
 
 ## Organization and checks
 
-`src/` owns import aliases and the facade; `tests/` covers routing and distributions; `examples/` shows how to check imports in FontLab.
+`src/fly/` owns the alias facade. `tests/` covers routing, distribution builds
+and installed-wheel routing with stand-ins. `examples/native_smoke.py` checks
+imports in FontLab. `tests_docs/` covers the site build and mocked publication.
 
 Use the explicit arm64 Python 3.11 source-test recipe in README. `./test.sh` runs `uv run --no-sync python -m pytest` and requires a prepared environment with pytest; it does not install dependencies.
 
@@ -65,7 +68,7 @@ Fly provides ten lazy aliases to the exact canonical FontLab scripting modules.
 - Put general UI/shared helpers in fontlabapp; fontParts/UFO code in fontport;
   Glyphs.app compatibility in glyport. Scripts use App through Fly.
 - Tests, from this root with uv and access to pytest/build dependencies:
-  `PYTHONPATH="$PWD/src" PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run --python cpython-3.11-macos-aarch64-none --no-project --with pytest python -m pytest -q -p no:cacheprovider`.
+  `PYTHONPATH="$PWD/src" PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run --python cpython-3.11-macos-aarch64-none --no-project --with 'pytest>=8' python -m pytest -q -p no:cacheprovider`.
   Set writable `UV_CACHE_DIR` and `TMPDIR` under a scratch folder
   (`$FONTLAB_SCRATCH`) as shown in README.
 - `./test.sh -q -p no:cacheprovider` uses `uv run --no-sync`; it needs an
@@ -75,8 +78,12 @@ Fly provides ten lazy aliases to the exact canonical FontLab scripting modules.
 - Lint: `ruff check --no-cache src tests examples`. Install Ruff separately;
   it is not a declared project dependency. The packaging test invokes uv to
   build a wheel and needs Hatchling and hatch-vcs available to the build.
-- Offline tests use stand-in modules; they are not native proof. For native
-  acceptance, use the shared native runner, owned fixtures and final artifacts.
+  The artifact tests also build an sdist and install the wheel in a temporary environment.
+- Offline tests use stand-ins and optionally check four private provider
+  checkouts. Package CI uses Python 3.13 and pytest 8.4.2 and deselects those
+  four cases. Offline results do not establish native behavior. For native
+  acceptance, use the shared native runner, owned
+  fixtures and final artifacts.
   Record host build and loaded paths.
   Native imports persist across calls: remove stale modules only with no live
   handles, and assert the tested checkout/artifact supplies each target.

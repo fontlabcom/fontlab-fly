@@ -20,7 +20,9 @@ When a provider or consuming Script changes, compare the affected examples with 
 ## Release, cleanup and holds
 
 - The PyPI project owner confirms the Trusted Publisher for `fontlabcom/fontlab-fly`, workflow `release.yml`, environment `pypi`.
+- Check the documentation in a browser with the fixed light palette and remote theme assets.
 - Private Pages configuration, deployment and live `main:/docs` acceptance await the owner's release of the publication hold.
+- After qualified main integration, inventory obsolete branches and files. Check current worktree attachments and retain recoverable unique work before removal.
 - Issue 123 and its acceptance backlog remain paused until the owner resumes them.
 
 Use the README's arm64 Python 3.11 recipe for source tests. Preserve the 80% gate for each complete changed production module, independent milestone review and required delivery hooks. Verify release artifacts, ordinary installations and native execution on their respective targets.
