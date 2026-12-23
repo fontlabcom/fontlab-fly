@@ -2,7 +2,16 @@
 this_file: WORK.md
 ---
 
-# Release and planning housekeeping
+# 2026-12-23 — Fly cleanup
+
+The documented Python 3.11 arm64 command passed 36 tests before cleanup
+and 34 after removing the two migration tests. The local CI selection passed
+30 with four private provider cases deselected. Ruff and all 38 documentation
+tests passed after a strict build in a temporary copy. App's installer checker
+reported matching Fly and App bytes (`3b8428286c2e` prefix). Instamix differed.
+Native acceptance remains open.
+
+## Release and planning housekeeping
 
 The v1.3.9 tag and remote main both pointed to `84d1c76` at verification.
 The Tests and Release workflows passed for that commit. Both GitHub release

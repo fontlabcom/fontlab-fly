@@ -4,9 +4,9 @@ this_file: src_docs/md/development.md
 
 # Development
 
-Fly's runtime is in `src/fly`; `tests` checks aliases, migration helpers and
-licence packaging. `examples/native_smoke.py` is a host smoke example.
-It requires FontLab and all providers; do not run it as a standalone native test.
+You can check alias routing and wheel licensing without running FontLab.
+To check all ten imports in FontLab, run `examples/native_smoke.py` in a
+fresh session with all providers installed.
 
 ## Host-free tests
 
@@ -19,8 +19,9 @@ run from the checkout:
 
 The script uses `uv run --no-sync`: pytest must already be installed. The
 packaging test builds an actual wheel and verifies the exact Apache licence,
-NOTICE and licensing metadata. Alias tests use stand-in modules, preserving the
-boundary between routing checks and real provider behavior.
+NOTICE and licensing metadata. Most alias tests use stand-ins. Four check imports
+from App, Glyport, Fontport and Pens. Each skips if its sibling checkout
+is missing.
 
 Current native acceptance must check all ten aliases, both import forms,
 canonical metadata and child imports against the final artifacts. Active-font

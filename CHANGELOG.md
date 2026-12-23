@@ -4,6 +4,8 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- Removed the one-time App path migration, documented F1 help and confirmed that Fly and App ship identical installer source.
+
 - The site uses fly-january 0.4.0 or later (remote theme assets).
 
 - The docs now accept fly-january 0.3.0 or later and lock reproducible builds to 0.3.0.

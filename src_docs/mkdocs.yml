@@ -1,6 +1,6 @@
 # this_file: src_docs/mkdocs.yml
 site_name: Fly for FontLab
-site_description: Nine short imports for the canonical FontLab scripting packages.
+site_description: Ten short imports for the canonical FontLab scripting packages.
 site_url: https://fontlabcom.github.io/fontlab-fly/
 repo_url: https://github.com/fontlabcom/fontlab-fly
 repo_name: fontlabcom/fontlab-fly

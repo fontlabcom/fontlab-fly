@@ -23,11 +23,11 @@ Importing `fly` alone loads none of the target packages.
 
 ## Install
 
-To install into FontLab 9, open `install.vfpy` from a checkout in FontLab
-(double-click it or drop it onto FontLab), then restart FontLab. The file is a
-short stub that hands the work to
-[fontlab-instamix](https://github.com/fontlabcom/fontlab-python-instamix); if
-instamix is not installed yet, the stub installs it from PyPI first. Instamix
+In FontLab 9.1 or later, open `install.vfpy` from a checkout
+(double-click it or drop it onto FontLab), then restart FontLab. The installer uses
+[FontLab Instamix](https://github.com/fontlabcom/fontlab-python-instamix).
+If Instamix is missing or outdated, the installer looks for a local wheel
+or source checkout before trying PyPI. Instamix
 installs the package into FontLab's own `site-packages` and records the install
 under the extension id `com.fontlab.fly`.
 
@@ -163,7 +163,9 @@ uv run --python cpython-3.11-macos-aarch64-none --no-project --with pytest \
 
 `PYTHONPATH` is required by subprocess tests when Fly is not installed.
 The explicit Python selector prevents accidental x86_64 or Python 3.12 use.
-Tests use stand-in target modules; installing the target packages is not needed.
+Most tests use stand-ins. Four check real imports from sibling checkouts of
+`fontlab-fontlabapp`, `fontlab-glyport`, `fontlab-fontport` and
+`fontlab-python-pens`. Each skips if its checkout is missing.
 
 For a reusable standalone environment, use the same exports and prepare it first:
 

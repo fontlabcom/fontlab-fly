@@ -33,7 +33,5 @@ jobs:
             --deselect "tests/test_aliases.py::test_package_alias_when_real_provider_checkout_present_then_resolves_to_it[gp-fontlab_glyport-fontlab-glyport-affine]" \
             --deselect "tests/test_aliases.py::test_package_alias_when_real_provider_checkout_present_then_resolves_to_it[fp-fontlab_fontport-fontlab-fontport-errors]" \
             --deselect "tests/test_aliases.py::test_package_alias_when_real_provider_checkout_present_then_resolves_to_it[pens-fontlab_pens-fontlab-python-pens-recording]" \
-            --deselect "tests/test_migrate_app_paths.py::test_rewrite_when_paths_overlap_then_preserve_boundaries_and_bindings" \
-            --deselect "tests/test_migrate_app_paths.py::test_migrate_when_archive_present_then_leave_it_untouched" \
             tests | tee pytest.log
           if grep -q "SKIPPED" pytest.log; then echo "Unexpected skip"; exit 1; fi

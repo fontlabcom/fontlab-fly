@@ -4,7 +4,8 @@ this_file: src_docs/md/installation.md
 
 # Installation
 
-Fly requires Python 3.11 or later. FontLab host work targets Python 3.11 arm64.
+Install Fly in FontLab 9.1 or later to use short imports in your scripts.
+Standalone tests require Python 3.11 or later.
 Use the project checkout or an artifact supplied by its maintainer. This guide
 does not assume that current compatible provider releases are on PyPI.
 

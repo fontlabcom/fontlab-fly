@@ -1,6 +1,6 @@
 ---
 name: fontlab-scripting
-description: Write Python scripts and small tools for FontLab 9 using the Fly aliases (fl, fg, tr, pr, qt, ap, qs, gp, fp, pens) over Echopy, TypeRig, Fontlabapp, Pythonqtside, Glyport, Fontport and Pens - where each kind of code belongs, how scripts reach the Scripts menu, and how to test them. Use when asked to write, port or fix a FontLab script, port a Glyphs or fontParts/RoboFont script to FontLab, or build a FontLab panel or dialog.
+description: Write Python scripts and small tools for FontLab 9.1 or later using the Fly aliases (fl, fg, tr, pr, qt, ap, qs, gp, fp, pens) over Echopy, TypeRig, Fontlabapp, Pythonqtside, Glyport, Fontport and Pens - where each kind of code belongs, how scripts reach the Scripts menu, and how to test them. Use when asked to write, port or fix a FontLab script, port a Glyphs or fontParts/RoboFont script to FontLab, or build a FontLab panel or dialog.
 ---
 
 <!-- this_file: skills/fontlab-scripting/SKILL.md -->
@@ -71,6 +71,9 @@ into FontLab's `Scripts/` folder. Then choose **Scripts > Refresh Scripts**.
 An extension with only scripts sets
 `[tool.fontlab-install] packages = []` in `pyproject.toml`, and lists what FontLab
 needs under `dependencies`.
+
+Use `widget.setStatusTip('**Title**\n\nText')` to show help in FontLab's F1
+balloon. Markdown is allowed. Never use a vertical bar or a leading `@`.
 
 ## Editing fonts safely
 

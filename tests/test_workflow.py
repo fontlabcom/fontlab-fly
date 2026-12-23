@@ -15,7 +15,7 @@ def _deselected():
 def test_workflow_when_deselecting_then_each_node_id_exists_and_is_named_in_todo():
     todo = (ROOT / "TODO.md").read_text(encoding="utf-8")
     ids = _deselected()
-    assert len(ids) == 6, ids
+    assert len(ids) == 4, ids
     for node in ids:
         path, name = node.split("::", 1)
         source = (ROOT / path).read_text(encoding="utf-8")

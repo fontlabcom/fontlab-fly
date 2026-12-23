@@ -32,7 +32,7 @@ external Python environment does not provide FontLab's native bindings or
 PythonQt. UI and active-font operations must follow the target package's host,
 thread and ownership requirements.
 
-The ordinary import tests use stand-in providers. Historical native smoke
+Import tests cover stand-ins and available sibling checkouts. Historical native smoke
 results predate later shared-package refactors; current native acceptance
 remains open. A working documentation site does not establish native behavior.
 

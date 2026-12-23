@@ -41,7 +41,7 @@ Qualify the final genuine wheel/sdist and ordinary installed cohort; keep instal
 
 ## Organization and checks
 
-`src/` owns import aliases and the facade; `tests/` covers routing and distributions; `examples/` and `tools/` provide usage and development support.
+`src/` owns import aliases and the facade; `tests/` covers routing and distributions; `examples/` shows how to check imports in FontLab.
 
 Use the explicit arm64 Python 3.11 source-test recipe in README. `./test.sh` runs `uv run --no-sync python -m pytest` and requires a prepared environment with pytest; it does not install dependencies.
 
