@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Nine short imports for the canonical FontLab scripting packages.">
+        <meta name="description" content="Ten short imports for the canonical FontLab scripting packages.">
       
       
       
@@ -445,10 +445,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#publication-hold" class="md-nav__link">
+  <a href="#publication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Publication hold
+        Publication
       
     </span>
   </a>
@@ -553,10 +553,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#publication-hold" class="md-nav__link">
+  <a href="#publication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Publication hold
+        Publication
       
     </span>
   </a>
@@ -582,18 +582,20 @@
 
 
 <h1 id="development">Development</h1>
-<p>Fly's runtime is in <code>src/fly</code>; <code>tests</code> checks aliases, migration helpers and
-licence packaging. <code>examples/native_smoke.py</code> is a host smoke example.
-It requires FontLab and all providers; do not run it as a standalone native test.</p>
+<p>You can check alias routing and wheel licensing without running FontLab.
+To check all ten imports in FontLab, run <code>examples/native_smoke.py</code> in a
+fresh session with all providers installed.</p>
 <h2 id="host-free-tests">Host-free tests</h2>
 <p>After preparing the <a href="../installation/#standalone-development">standalone environment</a>,
 run from the checkout:</p>
 <div class="highlight"><pre><span></span><code>./test.sh<span class="w"> </span>-q<span class="w"> </span>-p<span class="w"> </span>no:cacheprovider
 </code></pre></div>
-<p>The script uses <code>uv run --no-sync</code>: pytest must already be installed. The
-packaging test builds an actual wheel and verifies the exact Apache licence,
-NOTICE and licensing metadata. Alias tests use stand-in modules, preserving the
-boundary between routing checks and real provider behavior.</p>
+<p>The script uses <code>uv run --no-sync</code> and needs pytest 8 or later already installed.
+The suite builds the wheel and source archive, verifies the licence and NOTICE,
+and tests alias routing from the installed wheel with stand-ins. Four tests
+check imports from sibling App, Glyport, Fontport and Pens checkouts. Each skips
+if its checkout is missing. Package CI deselects those four tests.
+The pre-push gate runs the Fly tests and lint.</p>
 <p>Current native acceptance must check all ten aliases, both import forms,
 canonical metadata and child imports against the final artifacts. Active-font
 Feature workflows additionally need owned fonts and Apply/Undo/Redo/save/reopen
@@ -607,7 +609,8 @@ sh<span class="w"> </span>src_docs/build.sh
 python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>tests_docs<span class="w"> </span>-v
 </code></pre></div>
 <p>ProperDocs reads <code>src_docs/mkdocs.yml</code> and the Markdown in <code>src_docs/md</code>, then
-rebuilds <code>docs/</code> in strict mode. The theme, fly-january 0.4.0 or later (remote theme assets), supplies the FontLab
+rebuilds <code>docs/</code> in strict mode. The lock pins fly-january 0.4.0. Its
+<code>fly-january-remote</code> theme uses a fixed light palette and supplies the FontLab
 menu and footer. The menu labels this guide <code>Fly</code>. Search uses MaterialX's local index.
 <code>src_docs/build.sh</code> defaults <code>SOURCE_DATE_EPOCH</code> to the checkout's commit timestamp.
 CI captures the source commit's timestamp once and passes it to both builds;
@@ -622,19 +625,13 @@ site, and requires byte-identical generated output. This second build also
 qualifies generated bot commits, whose token push does not recursively trigger
 another workflow. Unchanged output keeps the original commit and still gets the
 full verification. A passing build qualifies source and output, not deployment.</p>
-<h2 id="publication-hold">Publication hold</h2>
-<p>Private-repository Pages publication is held by the owner: the current account
-plan does not support this private site, and no public site has been deployed.
-The workflow has no Pages write permission or automatic Pages request. Main-branch
-source work and generated-docs commits continue under that hold.</p>
-<p><code>src_docs/request-pages.sh</code> remains test-covered and dormant for qualified public
-reuse or future explicitly authorized publication. Do not invoke it or wire it
-into private delivery while the hold applies. Its local mocked tests remain part
-of the suite; they do not contact GitHub or establish a real deployment.</p>
-<p>Any later authorized publication needs actual branch-source <code>main:/docs</code> settings,
-a qualified deployment SHA and live verification. The helper's Pages API builds
-the latest default branch and cannot atomically target an arbitrary SHA; existing
-head checks expose concurrent changes but cannot revoke a queued build.</p>
+<h2 id="publication">Publication</h2>
+<p>GitHub Pages serves the <a href="https://code.fontlab.com/fontlab-fly/">Fly guide</a>.
+The documentation workflow has no Pages write permission and makes no Pages request.</p>
+<p>The suite includes mocked tests for <code>src_docs/request-pages.sh</code>.
+The helper requests a build of the latest default-branch commit. That commit
+can change between the source check and the request. Verify the deployed commit
+and check the published site in a browser.</p>
 
 
 

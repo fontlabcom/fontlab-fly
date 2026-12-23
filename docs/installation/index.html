@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Nine short imports for the canonical FontLab scripting packages.">
+        <meta name="description" content="Ten short imports for the canonical FontLab scripting packages.">
       
       
       
@@ -560,14 +560,16 @@
 
 
 <h1 id="installation">Installation</h1>
-<p>Fly requires Python 3.11 or later. FontLab host work targets Python 3.11 arm64.
+<p>Install Fly in FontLab 9.1 or later to use short imports in your scripts.
+Standalone tests require Python 3.11 or later.
 Use the project checkout or an artifact supplied by its maintainer. This guide
 does not assume that current compatible provider releases are on PyPI.</p>
 <h2 id="for-a-fontlab-script">For a FontLab script</h2>
-<p>Install Fly and the required canonical providers into the same FontLab runtime
-using the maintainer's supported installation procedure. FontLab supplies
-PythonQt. Editable installations in FontLab are owner-managed; a standalone
-virtual environment is a separate runtime.</p>
+<p>Open <code>install.vfpy</code> from the Fly checkout in FontLab, then restart FontLab.
+The installer requires Instamix 1.0.21 or later.
+If it needs to install or update Instamix, it checks for local wheels before using PyPI.
+Install Fly and its providers in the same FontLab runtime. FontLab supplies
+PythonQt. Editable installations in FontLab are owner-managed.</p>
 <p>Current metadata declares these minimums:</p>
 <table>
 <thead>
@@ -616,7 +618,7 @@ are unavailable.</p>
 <p>Run these commands from your Fly checkout. They create a separate environment
 for Fly's host-free tests, without resolving or installing its providers:</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span>cpython-3.11-macos-aarch64-none<span class="w"> </span>.venv
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span>.venv/bin/python<span class="w"> </span>pytest
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span>.venv/bin/python<span class="w"> </span><span class="s1">'pytest&gt;=8'</span>
 uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span>.venv/bin/python<span class="w"> </span>--no-deps<span class="w"> </span>-e<span class="w"> </span>.
 ./test.sh<span class="w"> </span>-q<span class="w"> </span>-p<span class="w"> </span>no:cacheprovider
 </code></pre></div>

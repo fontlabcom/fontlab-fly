@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Nine short imports for the canonical FontLab scripting packages.">
+        <meta name="description" content="Ten short imports for the canonical FontLab scripting packages.">
       
       
       
@@ -539,9 +539,7 @@
 <p>Fly gives scripts ten short names for the canonical FontLab scripting modules.
 Each alias returns the original module object. Importing <code>fly</code> alone loads none
 of its providers.</p>
-<p>Documentation sources and local builds are available. Private-repository Pages
-publication is held by the owner on the current account plan; no public site is
-deployed.</p>
+<p>The <a href="https://code.fontlab.com/fontlab-fly/">Fly guide</a> is published on GitHub Pages.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fly</span><span class="w"> </span><span class="kn">import</span> <span class="n">fl</span><span class="p">,</span> <span class="n">ap</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">fly.ap.core.history.glyphs</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">history</span>
 </code></pre></div>
@@ -556,7 +554,7 @@ explains the host-free checks and their limits.</p>
 external Python environment does not provide FontLab's native bindings or
 PythonQt. UI and active-font operations must follow the target package's host,
 thread and ownership requirements.</p>
-<p>The ordinary import tests use stand-in providers. Historical native smoke
+<p>Import tests cover stand-ins and available sibling checkouts. Historical native smoke
 results predate later shared-package refactors; current native acceptance
 remains open. A working documentation site does not establish native behavior.</p>
 <h2 id="source-and-licence">Source and licence</h2>
