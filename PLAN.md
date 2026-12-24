@@ -6,22 +6,16 @@ this_file: PLAN.md
 
 ## Providers and consumers
 
-Keep Fly's ten aliases lazy. Each must return the canonical provider object with its metadata and explicit child imports intact. App owns shared UI and Feature helpers, Fontport owns fontParts/UFO support, and Glyport owns Glyphs.app compatibility. Address consumer setup failures with the affected provider, preserving dependency direction.
+Keep Fly's ten aliases lazy. Each must return the canonical provider object with its metadata and explicit child imports intact. App owns shared UI and Feature helpers, Fontport owns fontParts/UFO support, and Glyport owns Glyphs.app compatibility. Fix consumer setup failures in the affected provider and keep the dependency direction.
 
-When a provider or consuming Script changes, compare the affected examples with the App and Pens imports and rerun the relevant sibling tests locally. Have CI check out the four public provider repositories and enable the tests listed in TODO.
+When a provider or consuming script changes, compare the examples with the App and Pens imports and run the sibling tests. Have CI check out the four public provider repositories and enable the tests listed in TODO.
 
 ## FontLab acceptance
 
-- Issue 255 requires explicit D43 recovery and admission after the runner returned exit 79. Use the serialized native runner for both released formats on arm64 Python 3.11. Check all ten aliases through both import forms, canonical metadata, and child-module identity. Record artifact hashes, host build and loaded paths to detect shadowing by editable installs.
-- Check post-install alias resolution for Issue 254 during the Issue 255 run.
-- For Issue 271, confirm independent installer cohort review and run the released installer in FontLab on macOS and Windows once the native queue admits each run.
-- Verify the adapted Feature scripts on a test font using `fly.ap.fontui.feature_blocks` and explicit App child imports. Keep Apply, Undo, Redo, save and reopen results with the consuming repositories.
+- Check all ten aliases from both released formats on arm64 Python 3.11 through both import forms: canonical metadata and child-module identity. Record artifact hashes, host build and loaded paths, so that a linked checkout cannot hide the installed package.
+- Run the released installer in a clean FontLab on macOS and Windows.
+- Verify the adapted Feature scripts with `fly.ap.fontui.feature_blocks`; keep Apply, Undo, Redo, save and reopen results with the consuming repositories.
 
-## Release and cleanup
+## Paused
 
-- Verify v1.3.11 CI, the GitHub release assets and matching PyPI distributions. PyPI uses GitHub Trusted Publishing through `.github/workflows/release.yml` in the `pypi` environment.
-- Check the [published documentation](https://code.fontlab.com/fontlab-fly/) in a browser with the fixed light palette and remote theme assets.
-- After qualified main integration, inventory obsolete branches and files. Check current worktree attachments and retain recoverable unique work before removal.
-- Issue 123 and its acceptance backlog remain paused until the owner resumes them.
-
-Use the README's arm64 Python 3.11 recipe for source tests. Preserve the 80% gate for each complete changed production module, independent milestone review and required delivery hooks. Verify release artifacts, ordinary installations and native execution on their respective targets.
+Issue 123 and its acceptance backlog stay paused until the owner resumes them.

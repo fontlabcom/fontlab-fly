@@ -225,7 +225,4 @@ GitHub Actions builds from the tag, attaches the wheel and source archive to the
 GitHub release, and uploads them to PyPI through Trusted Publishing (OIDC) in the
 `pypi` environment.
 
-v0.2.0 shipped the original seven aliases. v0.2.1 added `gp` and `fp`.
-v0.2.2 set their dependency minimums and included NOTICE in wheel licence files.
-
 [Apache-2.0](LICENSE); [NOTICE](NOTICE) credits Echopy. Providers retain their own licences.

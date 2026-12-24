@@ -2,6 +2,16 @@
 this_file: CHANGELOG.md
 ---
 
+## 1.3.13 — 2026-12-24
+
+- Rewrote the agent guide and cleaned TODO and PLAN to the open work.
+- Added tool windows and a FontLab memory warning to the `fontlab-scripting` agent skill.
+- Confirmed that the 1.3.11 release is on GitHub and PyPI and that the SHA-256 digests of the two distributions match. Removed that open task.
+
+## 1.3.12 — 2026-12-23
+
+- Rebuilt the generated site.
+
 ## 1.3.11 — 2026-12-23
 
 ### Changes

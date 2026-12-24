@@ -75,6 +75,24 @@ needs under `dependencies`.
 Use `widget.setStatusTip('**Title**\n\nText')` to show help in FontLab's F1
 balloon. Markdown is allowed. Never use a vertical bar or a leading `@`.
 
+## Tool windows
+
+Use App's shared window frame (`fontlabapp` 1.2.45 or later) instead of laying
+out your own. Subclass `fly.ap.ui.FlyWidget`, override `build()`, add tabs with
+`add_page()` and buttons with `set_actions()`, then show it with
+`fly.ap.ui.FlyPalette(tool).show()` (modeless) or
+`fly.ap.ui.FlyDialog(tool).exec_()` (modal). The preview sits at the top, the
+controls in the middle and one bar with the status text and buttons at the bottom.
+Write to the font through the widget's `history()` so that each action is one
+Undo step.
+
+In a loop over a whole font, read names, Unicodes and layers from
+`package.fgPackage` and `fgGlyph.layers`: FontLab 9.2 does not free the strings
+and `fl*` objects that its getters return
+([fl#8772](https://github.com/fontlab/fl/issues/8772)). FontGate cuts the location
+off a layer name (`Brace:wt=400` becomes `Brace`), so do not use its names to find
+such layers.
+
 ## Editing fonts safely
 
 - Make each script edit one Undo step: `fly.ap.core.history.glyphs.commit(title, layers, glyphs, mutate, operation=...)` runs `mutate` as a single FontLab Undo step and
