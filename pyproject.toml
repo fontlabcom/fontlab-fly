@@ -8,6 +8,13 @@ dynamic = ["version"]
 description = "Short exact aliases for FontLab scripting packages"
 readme = "README.md"
 requires-python = ">=3.11"
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 dependencies = [
@@ -27,6 +34,8 @@ test = ["pytest>=8"]
 source = "vcs"
 [tool.hatch.version.raw-options]
 fallback_version = "0.1.0"
+[tool.hatch.build.hooks.vcs]
+version-file = "src/fly/__version__.py"
 [tool.hatch.build.targets.wheel]
 packages = ["src/fly"]
 [tool.hatch.build.targets.sdist]

@@ -218,11 +218,11 @@ Current native acceptance is tracked in [TODO.md](TODO.md).
 
 ## Releases and licence
 
-`./publish.sh` runs `./release.sh`, which can commit pending changes before
-pushing the branch and release tag and building locally. It then dispatches
-`.github/workflows/release.yml` through the GitHub CLI.
-GitHub Actions builds from the tag, attaches the wheel and source archive to the
-GitHub release, and uploads them to PyPI through Trusted Publishing (OIDC) in the
-`pypi` environment.
+Run `./release.py` from the branch you intend to release. It commits pending changes,
+untracked files included, tags the next version, builds it and pushes the branch and the
+tag. Every pushed `vX.Y.Z` tag starts `.github/workflows/release.yml`, which builds from
+the tag, attaches the files to the GitHub release and uploads the wheel and the source
+archive to PyPI through Trusted Publishing. `./publish.py` does the same, then waits for
+the workflow and checks PyPI; it needs an authenticated GitHub CLI.
 
 [Apache-2.0](LICENSE); [NOTICE](NOTICE) credits Echopy. Providers retain their own licences.

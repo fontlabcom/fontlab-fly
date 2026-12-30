@@ -21,7 +21,7 @@ The script uses `uv run --no-sync` and needs pytest 8 or later already installed
 The suite builds the wheel and source archive, verifies the licence and NOTICE,
 and tests alias routing from the installed wheel with stand-ins. Four tests
 check imports from sibling App, Glyport, Fontport and Pens checkouts. Each skips
-if its checkout is missing. Package CI deselects those four tests.
+if its checkout is missing. Package CI clones the checkouts and runs all tests.
 The pre-push gate runs the Fly tests and lint.
 
 Current native acceptance must check all ten aliases, both import forms,
